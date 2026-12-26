@@ -1,0 +1,165 @@
+/* ===== VARIÁVEIS DE COR: rosa/rosa bebê (identidade), cinza (textos secundários), vermelho (erros), verde (confirmações) ===== */
+:root{--rosa:#d6537f;--rosa-esc:#b53a65;--bebe:#fbe3ec;--bebe2:#fff5f8;--branco:#fff;--txt:#3b2c33;--cinza:#7a6c72;--linha:#eddde3;--verm:#c62828;--verde:#2e7d4f;--r:14px}
+/* ===== BASE: reset, tipografia (Cormorant Garamond nos títulos, Nunito Sans no texto), foco visível ===== */
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 "Nunito Sans",system-ui,sans-serif;color:var(--txt);background:var(--branco);overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.4rem,8vw,4.2rem)}h2{font-size:clamp(1.8rem,5vw,2.4rem)}h3{font-size:1.3rem}
+img{max-width:100%;display:block}a{color:var(--rosa-esc)}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+/* ===== LAYOUT: contêiner central e espaçamento das seções ===== */
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+section.bloco{padding:3rem 0}
+.sr{position:absolute;left:-9999px}
+/* header */
+/* ===== CABEÇALHO E MENU (mobile: menu em botão; desktop: horizontal) ===== */
+header.topo{position:sticky;top:0;z-index:20;background:#fffffff2;border-bottom:1px solid var(--linha);backdrop-filter:blur(6px)}
+.topo .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+.logo{font-size:1.7rem;color:var(--rosa);text-decoration:none;letter-spacing:.02em;margin:0;font-style:italic}
+.logo small{font:600 .7rem "Nunito Sans";letter-spacing:.35em;color:var(--cinza);display:block;margin-top:-4px;font-style:normal}
+nav.menu{margin-left:auto;display:none;gap:1.5rem;align-items:center}
+nav.menu.aberto{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:64px;left:0;right:0;background:#fff;padding:1rem;border-bottom:1px solid var(--linha)}
+nav.menu a{text-decoration:none;color:var(--txt);padding:.4rem 0;font-weight:600}
+nav.menu a[aria-current]{color:var(--rosa)}
+.hamb{margin-left:auto;background:none;border:1px solid var(--linha);border-radius:10px;width:44px;height:44px;font-size:1.3rem;cursor:pointer}
+.carrinho-link{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bebe);text-decoration:none;font-size:1.25rem}
+.badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--rosa);color:#fff;font:700 .75rem/20px sans-serif;text-align:center;padding:0 5px}
+.badge:empty,.badge[data-n="0"]{display:none}
+/* RESPONSIVIDADE: ajustes a partir de 760px (mobile first) */
+@media(min-width:760px){.hamb{display:none}nav.menu{display:flex;position:static}.topo .wrap{gap:2rem}}
+/* hero */
+/* ===== BANNER PRINCIPAL ===== */
+.hero{background:linear-gradient(135deg,var(--bebe2),var(--bebe));padding:3rem 0}
+.hero .wrap{display:grid;gap:2rem;align-items:center}
+.hero p{color:var(--cinza);max-width:46ch;font-size:1.1rem}
+/* Foto da home: o quadro mantém a proporção original (735/626), então nada é cortado nem esticado.
+   object-fit: cover só entra em ação se o quadro mudar de proporção (celulares, abaixo). */
+.hero-img{margin:0;aspect-ratio:735/626;width:100%;overflow:hidden;border-radius:clamp(24px,7vw,48px);background:var(--bebe2);border:6px solid #fff;box-shadow:0 10px 30px #d6537f22}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:72% 60%;display:block} /* foco no bolo (lado direito) */
+.hero .wrap>*{min-width:0} /* evita que a imagem force rolagem horizontal no grid */
+/* RESPONSIVIDADE (foto): em telas pequenas o quadro fica mais alto e corta só a parede vazia à esquerda, aumentando o bolo */
+@media(max-width:600px){.hero-img{aspect-ratio:1/1}.hero-img img{object-position:80% 55%}}
+/* RESPONSIVIDADE: ajustes a partir de 800px (mobile first) */
+@media(min-width:800px){.hero .wrap{grid-template-columns:1.1fr .9fr}.hero{padding:5rem 0}}
+/* botões */
+/* ===== BOTÕES (hover: escurece a cor com transição suave) ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:46px;padding:.6rem 1.4rem;border-radius:999px;border:2px solid var(--rosa);background:var(--rosa);color:#fff;font:700 1rem "Nunito Sans";text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{background:var(--rosa-esc);border-color:var(--rosa-esc)}
+.btn.sec{background:#fff;color:var(--rosa-esc)}.btn.sec:hover{background:var(--bebe)}
+.btn.wpp{background:var(--verde);border-color:var(--verde)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.peq{min-height:40px;padding:.3rem 1rem}
+/* grid de produtos */
+/* ===== CARDS DE PRODUTO (hover: leve elevação e sombra rosada) ===== */
+.grade{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:.2s}
+.card:hover{box-shadow:0 8px 24px #d6537f22;transform:translateY(-2px)}
+.card .foto{aspect-ratio:1;background:var(--bebe2);display:grid;place-items:center;font-size:4.5rem;position:relative}
+.card .foto img{width:100%;height:100%;object-fit:cover}
+.card .info{padding:1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.card .cat{font-size:.8rem;color:var(--cinza)}
+.card p{margin:0;color:var(--cinza);font-size:.92rem;flex:1}
+.preco{font-weight:800;color:var(--rosa-esc);font-size:1.15rem}
+.tag{position:absolute;top:10px;left:10px;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:.1rem .7rem;font-size:.78rem;font-weight:700;color:var(--cinza)}
+.card.indisp .foto{opacity:.45}
+/* ===== CATEGORIAS ===== */
+.cats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.cats a{border:1px solid var(--linha);border-radius:var(--r);padding:1.2rem;text-align:center;text-decoration:none;color:var(--txt);background:var(--bebe2);font-weight:700;transition:.2s}
+.cats a:hover{background:var(--bebe);border-color:var(--rosa)}
+.cats a span{display:grid;place-items:center;margin-bottom:.4rem}
+/* catálogo */
+/* ===== CATÁLOGO: busca e filtros ===== */
+.filtros{display:grid;gap:1rem;margin-bottom:1.5rem}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:.4rem 1rem;min-height:40px;cursor:pointer;font:600 .95rem "Nunito Sans";color:var(--txt)}
+.chip[aria-pressed=true]{background:var(--rosa);color:#fff;border-color:var(--rosa)}
+.vazio{text-align:center;padding:3rem 1rem;color:var(--cinza);border:1px dashed var(--linha);border-radius:var(--r)}
+.vazio .ico{font-size:3.5rem}
+/* formulários */
+/* ===== FORMULÁRIOS (erro em vermelho via aria-invalid) ===== */
+.campo{display:flex;flex-direction:column;gap:.25rem;margin-bottom:1rem}
+label,legend{font-weight:700;font-size:.95rem}
+input,select,textarea{font:inherit;padding:.65rem .8rem;min-height:46px;border:1.5px solid var(--linha);border-radius:10px;width:100%;background:#fff;color:var(--txt)}
+input:focus,select:focus,textarea:focus{border-color:var(--rosa)}
+[aria-invalid=true]{border-color:var(--verm)}
+.err{color:var(--verm);font-size:.85rem;min-height:0}
+fieldset{border:1px solid var(--linha);border-radius:var(--r);padding:1rem;margin:0 0 1rem}
+.opcoes{display:flex;gap:.6rem;flex-wrap:wrap}
+.opcoes label{display:flex;align-items:center;gap:.5rem;border:1.5px solid var(--linha);border-radius:10px;padding:.5rem 1rem;min-height:46px;cursor:pointer;font-weight:600}
+.opcoes input{width:auto;min-height:0}
+.dupla{display:grid;gap:0 1rem}
+/* RESPONSIVIDADE: ajustes a partir de 600px (mobile first) */
+@media(min-width:600px){.dupla{grid-template-columns:1fr 1fr}}
+/* carrinho */
+/* ===== CARRINHO: itens, controles de quantidade e totais ===== */
+.item{display:grid;grid-template-columns:64px 1fr;gap:.8rem;padding:1rem 0;border-bottom:1px solid var(--linha);align-items:center}
+.item .mini svg{width:80%;height:80%}.item .mini{width:64px;height:64px;border-radius:10px;background:var(--bebe2);display:grid;place-items:center;font-size:2rem;overflow:hidden}
+.item .mini img{width:100%;height:100%;object-fit:cover}
+.item .ctrl{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.qtd{display:inline-flex;align-items:center;border:1.5px solid var(--linha);border-radius:999px}
+.qtd button{width:44px;height:44px;border:0;background:none;font-size:1.2rem;cursor:pointer;color:var(--rosa-esc)}
+.qtd span{min-width:32px;text-align:center;font-weight:700}
+.link{background:none;border:0;color:var(--verm);cursor:pointer;font:600 .9rem "Nunito Sans";min-height:44px;margin-left:auto}
+.totais{background:var(--bebe2);border-radius:var(--r);padding:1rem;margin:1.2rem 0}
+.totais div{display:flex;justify-content:space-between;padding:.2rem 0}
+.totais .total{font-weight:800;font-size:1.2rem;border-top:1px solid var(--linha);margin-top:.4rem;padding-top:.6rem}
+.acoes{display:flex;gap:.8rem;flex-wrap:wrap}
+/* ===== AVISOS, RESUMO DO PEDIDO E UTILITÁRIOS ([hidden]) ===== */
+.aviso{background:#fff8e1;border:1px solid #f3dc8a;border-radius:10px;padding:.8rem 1rem;font-size:.92rem;margin:1rem 0}
+.ok{background:#e8f5ec;border-color:#a9d5b8}
+.resumo dt{font-weight:700;margin-top:.7rem}.resumo dd{margin:0;color:var(--cinza);white-space:pre-line}
+[hidden]{display:none!important}
+/* ===== TOASTS (feedback rápido: verde = ok, vermelho = erro) ===== */
+#toast{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:50;display:flex;flex-direction:column;gap:.5rem;width:min(92%,420px)}
+.toast{padding:.8rem 1rem;border-radius:10px;color:#fff;font-weight:600;box-shadow:0 4px 16px #0003}
+.toast.ok{background:var(--verde)}.toast.erro{background:var(--verm)}
+/* ===== ACESSIBILIDADE: desativa animações para quem prefere menos movimento ===== */
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== SEÇÃO SOBRE (página inicial) ===== */
+.eyebrow{font:700 .8rem "Nunito Sans";letter-spacing:.25em;text-transform:uppercase;color:var(--rosa);margin:0 0 .5rem}
+.sobre .wrap{display:grid;gap:2rem;align-items:center}
+.sobre p{color:var(--cinza)}
+.sobre-art{aspect-ratio:1;width:min(100%,360px);margin-inline:auto;border-radius:50%;background:var(--bebe);display:grid;place-items:center;border:6px solid #fff;box-shadow:0 10px 30px #d6537f22} /* moldura circular rosa bebê */
+.sobre-art svg{width:70%}
+.sobre-itens{list-style:none;padding:0;margin:2rem 0 0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sobre-itens li{border:1px solid var(--linha);border-radius:var(--r);padding:1rem;background:#fff;text-align:center;transition:.2s}
+.sobre-itens li:hover{border-color:var(--rosa);transform:translateY(-2px)} /* hover suave nos itens */
+.sobre-itens svg{width:56px;height:56px}.sobre-itens h3{margin:.3rem 0}.sobre-itens p{margin:0;font-size:.92rem}
+/* ===== QUERIDINHOS: etiqueta e link do nome ===== */
+.tag.fav{left:auto;right:10px;background:var(--rosa);color:#fff;border-color:var(--rosa)}
+.plink{color:inherit;text-decoration:none}.plink:hover{color:var(--rosa-esc)}
+.sub-titulo{color:var(--cinza);margin:-.5rem 0 1.5rem}
+/* ===== RODAPÉ COMPLETO ===== */
+footer.rodape{background:var(--bebe2);border-top:1px solid var(--linha);color:var(--cinza);font-size:.93rem}
+.rodape-grade{display:grid;gap:2rem;padding:2.5rem 0 2rem} /* 1 coluna no celular */
+.rodape h4{font:600 1.3rem "Cormorant Garamond",Georgia,serif;color:var(--txt);margin:0 0 .6rem}
+.rodape p{margin:.3rem 0}.rodape ul{list-style:none;padding:0;margin:0}.rodape li{padding:.2rem 0}
+.rodape a{color:var(--rosa-esc);overflow-wrap:anywhere}
+.rodape .sub{font-weight:700;color:var(--txt);margin:.6rem 0 .3rem;font-size:.85rem}
+.horarios li{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px dashed var(--linha)}
+.pend{color:#a08a93;font-style:italic;font-weight:400} /* campos ainda não preenchidos em config.js */
+.chips-pg{display:flex;flex-wrap:wrap;gap:.4rem}
+.pg{border:1px solid var(--linha);background:#fff;border-radius:8px;padding:.2rem .7rem!important;font-weight:700;font-size:.82rem;color:var(--txt)}
+.pg.pix{border-color:#32bcad;color:#17806f} /* PIX diferenciado dos cartões */
+.redes{display:flex;gap:.7rem}
+.rede{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--linha);color:var(--rosa-esc);transition:.25s}
+.rede svg{width:22px;height:22px}.rede.off{opacity:.5}
+a.rede:hover,a.rede:focus-visible{color:#fff;transform:translateY(-3px);border-color:transparent} /* hover com cores de marca */
+a.rede.ig:hover,a.rede.ig:focus-visible{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+a.rede.fb:hover,a.rede.fb:focus-visible{background:#1877f2}
+.rodape-fim{border-top:1px solid var(--linha);padding:1rem 0;text-align:center;font-size:.85rem}
+/* RESPONSIVIDADE: tablet e desktop */
+@media(min-width:800px){.sobre .wrap:first-child{grid-template-columns:.8fr 1.2fr}.rodape-grade{grid-template-columns:1fr 1fr}}
+/* RESPONSIVIDADE: ajustes a partir de 1000px (mobile first) */
+@media(min-width:1000px){.rodape-grade{grid-template-columns:1.2fr 1fr 1fr}}
+
+/* ===== CAIXA PERSONALIZADA: janela de montagem e lista de sabores no carrinho ===== */
+dialog#dlg-caixa{border:0;border-radius:var(--r);padding:1.2rem;width:min(520px,94vw);max-height:90vh;overflow:auto;color:var(--txt);box-shadow:0 20px 60px #3b2c3355}
+dialog#dlg-caixa::backdrop{background:#3b2c3366}
+.dlg-desc{color:var(--cinza);margin-top:0}
+.sabor{display:grid;grid-template-columns:1fr 110px;gap:.6rem;align-items:center;margin-bottom:.5rem}
+.status{padding:.6rem .8rem;border-radius:10px;font-weight:600;margin:.8rem 0;background:var(--bebe2)}
+.status.certo{background:#e8f5ec;color:var(--verde)}.status.erro{background:#fdecea;color:var(--verm)}
+.sabores{margin:.3rem 0;padding-left:1.1rem;color:var(--cinza);font-size:.9rem}
+.preco small{font-weight:400;color:var(--cinza)}

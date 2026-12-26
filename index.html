@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stefany Gourmet — Confeitaria</title><meta name="description" content="Stefany Gourmet — catálogo de confeitaria. Escolha seus doces e envie o pedido pelo WhatsApp."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head>
+<body data-page="home">
+<a class="sr" href="#principal">Pular para o conteúdo</a>
+<!-- CABEÇALHO: logotipo, menu e carrinho (gerado por layout() em app.js) -->
+<header class="topo" id="topo"></header>
+<main id="principal">
+<!-- BANNER PRINCIPAL: nome da marca, texto e botão para o catálogo -->
+<section class="hero"><div class="wrap"><div><h1>Stefany Gourmet</h1><p>Bolos, brigadeiros e doces feitos por encomenda. Escolha seus favoritos e envie o pedido direto para o WhatsApp da confeiteira.</p><a class="btn" href="catalogo.html">Ver catálogo</a></div>
+<!-- FOTO PRINCIPAL (somente na página inicial): proporção original 735×626 preservada; srcset entrega a versão menor no celular -->
+<figure class="hero-img"><img src="img/hero.jpg" srcset="img/hero-480.jpg 480w, img/hero.jpg 735w" sizes="(min-width: 800px) 46vw, 92vw" width="735" height="626" fetchpriority="high" alt="Bolo rosa com recheio de framboesa, uma fatia retirada, decorado com framboesas frescas e folhas de hortelã"></figure></div></section>
+<!-- SOBRE: apresentação da confeitaria (textos em CONFIG.sobre) -->
+<section class="bloco sobre" id="sobre" aria-labelledby="sobre-titulo"><div class="wrap"><div class="sobre-art"></div><div><p class="eyebrow">Sobre a Stefany Gourmet</p><h2 id="sobre-titulo"></h2><div id="sobre-texto"></div></div></div>
+<div class="wrap"><ul class="sobre-itens" id="sobre-itens"></ul></div></section>
+<!-- OS QUERIDINHOS: produtos escolhidos pela confeiteira (CONFIG.queridinhos) -->
+<section class="bloco" style="background:var(--bebe2)" aria-labelledby="queridinhos-t"><div class="wrap"><h2 id="queridinhos-t">Os queridinhos da Stefany Gourmet</h2><p class="sub-titulo">Seleção da confeiteira.</p><div class="grade" id="destaques"></div></div></section>
+<!-- CATEGORIAS: atalhos para o catálogo filtrado -->
+<section class="bloco" id="categorias"><div class="wrap"><h2>Categorias</h2><div class="cats" id="catlista"></div><p style="margin-top:2rem"><a class="btn sec" href="catalogo.html">Ver catálogo completo</a></p></div></section>
+</main>
+<!-- RODAPÉ: conteúdo gerado por js/app.js (função rodape) a partir de js/config.js -->
+<footer class="rodape" id="rodape"></footer>
+<!-- Avisos rápidos (toasts) -->
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/config.js"></script><!-- dados comerciais -->
+<script src="js/app.js"></script><!-- lógica do site -->
+</body></html>
